@@ -57,6 +57,13 @@
   --text-display: clamp(2.6875rem, 1.78214rem + 3.71429vw, 5.125rem);
   --text-display--line-height: var(--leading-heading);
   --text-display--letter-spacing: var(--tracking-heading);
+
+  /* Layout */
+  --container-page: 75rem;
+
+  /* Spacing */
+  --spacing-gutter: 1.5rem;
+  --spacing-section: clamp(3rem, 2.44286rem + 2.28571vw, 4.5rem);
 }
 
 @theme inline {
@@ -93,4 +100,9 @@
     text-decoration-line: underline;
     text-underline-offset: 0.2em;
   }
+}
+
+@utility page-container {
+  width: min(calc(100% - 2 * var(--spacing-gutter)), var(--container-page));
+  margin-inline: auto;
 }
