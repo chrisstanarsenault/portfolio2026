@@ -10,6 +10,53 @@
   --color-line: #daddd5;
   --color-forest: #203e31;
   --color-accent: #dae9b5;
+
+  /* Line heights */
+  --leading-heading: 1.15;
+  --leading-body: 1.5;
+
+  /* Letter spacing */
+  --tracking-heading: -0.03em;
+  --tracking-label: 0.12em;
+
+  /* Labels */
+  --text-label: 0.6875rem;
+  --text-label--line-height: var(--leading-body);
+  --text-label--letter-spacing: var(--tracking-label);
+  --text-label--font-weight: 700;
+
+  /* Body */
+  --text-body: 1.0625rem;
+  --text-body--line-height: var(--leading-body);
+
+  /* Lead paragraphs */
+  --text-lead: clamp(1.0625rem, 0.94643rem + 0.47619vw, 1.375rem);
+  --text-lead--line-height: var(--leading-body);
+
+  /* Subheadings */
+  --text-subheading: clamp(1.3125rem, 1.15rem + 0.66667vw, 1.75rem);
+  --text-subheading--line-height: var(--leading-heading);
+  --text-subheading--letter-spacing: var(--tracking-heading);
+
+  /* Titles */
+  --text-title: clamp(1.875rem, 1.68929rem + 0.7619vw, 2.375rem);
+  --text-title--line-height: var(--leading-heading);
+  --text-title--letter-spacing: var(--tracking-heading);
+
+  /* Section headings */
+  --text-section: clamp(1.875rem, 1.55rem + 1.33333vw, 2.75rem);
+  --text-section--line-height: var(--leading-heading);
+  --text-section--letter-spacing: var(--tracking-heading);
+
+  /* Feature headings */
+  --text-feature: clamp(2.5rem, 1.94286rem + 2.28571vw, 4rem);
+  --text-feature--line-height: var(--leading-heading);
+  --text-feature--letter-spacing: var(--tracking-heading);
+
+  /* Display headings */
+  --text-display: clamp(2.6875rem, 1.78214rem + 3.71429vw, 5.125rem);
+  --text-display--line-height: var(--leading-heading);
+  --text-display--letter-spacing: var(--tracking-heading);
 }
 
 @theme inline {
@@ -19,7 +66,7 @@
 
 @layer base {
   body {
-    @apply font-body;
+    @apply font-body text-body;
 
     min-height: 100vh;
     min-height: 100dvh;
