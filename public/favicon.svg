@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Chris Arsenault</title>
+  <style>
+    .ca { fill: #203e31 }
+    @media (prefers-color-scheme: dark) {
+      .ca { fill: #f7f6f2 }
+      .fold { fill: #719950 }
+    }
+  </style>
+  <path class="ca" d="M253 137 A149 149 0 1 0 211 397 L314 216 350 290 H283 L255 345 H377 L412 402 H496 L356 112 H272 L163 340 A84 84 0 1 1 222 195 Z"/>
+  <path class="fold" fill="#dae9b5" d="M272 112H356L314 192Z"/>
+</svg>
