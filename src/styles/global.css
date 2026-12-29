@@ -1,9 +1,23 @@
 @import 'tailwindcss';
 
+@theme {
+  /* Colours */
+  --color-paper: #f7f6f2;
+  --color-ink: #202c29;
+  --color-muted: #626c65;
+  --color-primary: #315b48;
+  --color-sage: #e4eae2;
+  --color-line: #daddd5;
+  --color-forest: #203e31;
+  --color-accent: #dae9b5;
+}
+
 @layer base {
   body {
     min-height: 100vh;
     min-height: 100dvh;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
     overflow-wrap: break-word;
   }
 

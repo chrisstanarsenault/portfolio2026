@@ -1,12 +1,19 @@
 {
   "editor.formatOnSave": true,
-  "eslint.validate": ["javascript", "typescript", "astro"],
+  "eslint.validate": [
+    "javascript",
+    "typescript",
+    "astro"
+  ],
   "editor.codeActionsOnSave": {
     "source.fixAll.eslint": "never"
   },
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "prettier.requireConfig": true,
-  "prettier.documentSelectors": ["**/*.astro"],
+  "prettier.documentSelectors": [
+    "**/*.astro"
+  ],
+  "css.lint.unknownAtRules": "ignore",
   "[astro]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode",
     "editor.quickSuggestions": {
