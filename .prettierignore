@@ -1,0 +1,4 @@
+dist/
+.astro/
+.playwright-mcp/
+package-lock.json
