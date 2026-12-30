@@ -73,6 +73,7 @@
 
 @layer base {
   :root {
+    color-scheme: only light;
     --focus-color: var(--color-primary);
   }
 

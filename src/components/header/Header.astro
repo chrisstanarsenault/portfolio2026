@@ -1,0 +1,30 @@
+---
+import { Menu, X, Sun, Moon } from '@lucide/astro';
+import Logo from '../global/Logo.astro';
+---
+
+<header class="flex items-center justify-between">
+  <div class="flex items-center gap-2">
+    <Logo class="size-13" />
+
+    <h2 class="text-xl font-bold">Chris Arsenault.</h2>
+  </div>
+
+  <div class="flex items-center gap-6">
+    <nav>
+      <ul class="flex items-center gap-6">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#resume">Resume</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <button
+      class="border-outline flex size-10 cursor-pointer items-center justify-center rounded-full border bg-sage p-2"
+      aria-label="Switch to dark mode"
+    >
+      <Moon />
+    </button>
+  </div>
+</header>

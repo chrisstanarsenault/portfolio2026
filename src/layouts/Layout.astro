@@ -1,5 +1,6 @@
 ---
 import { Font } from 'astro:assets';
+import Header from '../components/header/Header.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -27,6 +28,9 @@ const { title, description } = Astro.props;
   </head>
 
   <body>
-    <slot />
+    <div class="page-container flex flex-col gap-section pt-6 pb-8 lg:pt-9 lg:pb-12">
+      <Header />
+      <slot />
+    </div>
   </body>
 </html>
