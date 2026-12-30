@@ -1,0 +1,47 @@
+---
+import { Sun, Moon } from '@lucide/astro';
+---
+
+<button
+  id="theme-toggle"
+  class="border-outline flex size-10 cursor-pointer items-center justify-center rounded-full border bg-sage p-2"
+  aria-label="Toggle color theme"
+  title="Toggle color theme"
+>
+  <Sun class="hidden size-5 dark:block" aria-hidden="true" />
+  <Moon class="size-5 dark:hidden" aria-hidden="true" />
+</button>
+
+<script>
+  const button = document.getElementById('theme-toggle');
+  const root = document.documentElement;
+
+  const getNextTheme = () => {
+    return root.dataset.theme === 'light' ? 'dark' : 'light';
+  };
+
+  const updateButtonLabel = () => {
+    const label = `Switch to ${getNextTheme()} mode`;
+
+    button?.setAttribute('aria-label', label);
+    button?.setAttribute('title', label);
+  };
+
+  const toggleTheme = () => {
+    const newTheme = getNextTheme();
+
+    root.dataset.theme = newTheme;
+
+    updateButtonLabel();
+
+    try {
+      localStorage.setItem('theme', newTheme);
+    } catch {
+      // The theme still changes even if storage is unavailable.
+    }
+  };
+
+  updateButtonLabel();
+
+  button?.addEventListener('click', toggleTheme);
+</script>

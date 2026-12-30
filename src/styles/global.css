@@ -1,5 +1,7 @@
 @import 'tailwindcss';
 
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
 @theme {
   /* Colours */
   --color-paper: #f7f6f2;
@@ -10,6 +12,14 @@
   --color-line: #daddd5;
   --color-forest: #203e31;
   --color-accent: #dae9b5;
+
+  /* Component colours */
+  --color-logo: #203e31;
+  --color-fold: #b6d875;
+  --color-outline: #657b6e;
+  --color-on-primary: #ffffff;
+  --color-on-accent: #202c29;
+  --color-contact-copy: #e4eae2;
 
   /* Line heights */
   --leading-heading: 1.15;
@@ -73,8 +83,25 @@
 
 @layer base {
   :root {
-    color-scheme: only light;
+    color-scheme: light;
     --focus-color: var(--color-primary);
+  }
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+
+    --color-paper: #14231d;
+    --color-ink: #f1f3ed;
+    --color-muted: #a9b9ae;
+    --color-primary: #a8ceb6;
+    --color-sage: #20382d;
+    --color-line: #344d40;
+    --color-forest: #0e1b16;
+
+    --color-logo: #f7f6f2;
+    --color-fold: #648e43;
+    --color-outline: #789885;
+    --color-on-primary: #14231d;
+    --color-on-accent: #14231d;
   }
 
   body {

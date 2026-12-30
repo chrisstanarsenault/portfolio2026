@@ -1,18 +1,19 @@
 ---
-import { Menu, X, Sun, Moon } from '@lucide/astro';
+import { Menu, X } from '@lucide/astro';
 import Logo from '../global/Logo.astro';
+import ThemeToggle from '../global/ThemeToggle.astro';
 ---
 
 <header class="flex items-center justify-between">
   <div class="flex items-center gap-2">
     <Logo class="size-13" />
 
-    <h2 class="text-xl font-bold">Chris Arsenault.</h2>
+    <h2 class="hidden text-xl font-bold md:block">Chris Arsenault.</h2>
   </div>
 
   <div class="flex items-center gap-6">
-    <nav>
-      <ul class="flex items-center gap-6">
+    <nav class="hidden md:block">
+      <ul class="flex items-center gap-6 text-ink">
         <li><a href="#work">Work</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#resume">Resume</a></li>
@@ -20,11 +21,37 @@ import Logo from '../global/Logo.astro';
       </ul>
     </nav>
 
-    <button
-      class="border-outline flex size-10 cursor-pointer items-center justify-center rounded-full border bg-sage p-2"
-      aria-label="Switch to dark mode"
-    >
-      <Moon />
-    </button>
+    <div class="flex items-center gap-4">
+      <ThemeToggle />
+
+      <div class="md:hidden">
+        <button
+          id="menu-button"
+          aria-label="Open menu"
+          title="Open menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          class="group flex size-11 cursor-pointer items-center justify-center md:hidden"
+        >
+          <Menu class="size-6 group-aria-expanded:hidden" />
+          <X class="hidden size-6 group-aria-expanded:block" />
+        </button>
+      </div>
+    </div>
   </div>
 </header>
+
+<script>
+  const menuButton = document.getElementById('menu-button');
+
+  const toggleMenu = () => {
+    const isOpen = menuButton?.getAttribute('aria-expanded') === 'true';
+    const label = isOpen ? 'Close menu' : 'Open menu';
+
+    menuButton?.setAttribute('aria-label', label);
+    menuButton?.setAttribute('title', label);
+    menuButton?.setAttribute('aria-expanded', String(!isOpen));
+  };
+
+  menuButton?.addEventListener('click', toggleMenu);
+</script>
