@@ -8,10 +8,28 @@ import Layout from '../layouts/Layout.astro';
 >
   <main class="page-container flex flex-col gap-section pt-6 pb-8 lg:pt-9 lg:pb-12">
     <section class="flex flex-col gap-6">
-      <h1 class="text-display">Chris Arsenault</h1>
+      <h1 class="text-xs font-bold text-muted">Chris Arsenault / Frontend Developer</h1>
+      <h2 class="text-display">Thoughtful interfaces. Built to be used.</h2>
+
       <p class="max-w-3xl text-lead text-muted">
-        I'm a frontend developer with a passion for building accessible, thoughtful interfaces.
+        I’m Chris, a frontend developer who cares about clear interfaces, reliable behavior, and the
+        details that make a product feel good to use.
       </p>
+
+      <div class="flex gap-3">
+        <button
+          id="explore-work"
+          aria-label="Explore my work"
+          title="Explore my work"
+          class="rounded-lg bg-primary px-6 py-4 text-on-primary">Explore my work</button
+        >
+        <button
+          id="view-resume"
+          aria-label="View resume"
+          title="View resume"
+          class="rounded-lg border border-outline px-6 py-3 text-ink">View resume</button
+        >
+      </div>
     </section>
   </main>
 </Layout>
