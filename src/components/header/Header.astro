@@ -35,8 +35,8 @@ import ThemeToggle from '../global/ThemeToggle.astro';
             aria-controls="mobile-menu"
             class="group flex size-11 cursor-pointer items-center justify-center md:hidden"
           >
-            <Menu class="size-6 group-aria-expanded:hidden" />
-            <X class="hidden size-6 group-aria-expanded:block" />
+            <Menu class="size-6 group-aria-expanded:hidden" aria-hidden="true" />
+            <X class="hidden size-6 group-aria-expanded:block" aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -86,4 +86,17 @@ import ThemeToggle from '../global/ThemeToggle.astro';
   };
 
   menuButton?.addEventListener('click', toggleMenu);
+  mobileMenu?.addEventListener('click', (event) => {
+    if (event.target instanceof HTMLElement && event.target.closest('a')) {
+      setMenuOpen(false);
+    }
+  });
+  document.addEventListener('keydown', (event) => {
+    const isOpen = menuButton?.getAttribute('aria-expanded') === 'true';
+
+    if (event.key === 'Escape' && isOpen) {
+      setMenuOpen(false);
+      menuButton?.focus();
+    }
+  });
 </script>
