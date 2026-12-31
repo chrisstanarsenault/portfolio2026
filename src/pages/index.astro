@@ -6,9 +6,11 @@ import Layout from '../layouts/Layout.astro';
   title="Chris Arsenault - Frontend Developer"
   description="Explore Chris Arsenault's frontend development projects, experience and approach to building accessible, thoughtful interfaces."
 >
-  <main class="page-container flex flex-col gap-section pt-6 pb-8 lg:pt-9 lg:pb-12">
+  <main class="flex flex-col gap-section">
     <section class="flex flex-col gap-6">
-      <h1 class="text-xs font-bold text-muted">Chris Arsenault / Frontend Developer</h1>
+      <h1 class="text-label font-bold text-primary uppercase">
+        Chris Arsenault / Frontend Developer
+      </h1>
       <h2 class="text-display">Thoughtful interfaces. Built to be used.</h2>
 
       <p class="max-w-3xl text-lead text-muted">
@@ -17,17 +19,21 @@ import Layout from '../layouts/Layout.astro';
       </p>
 
       <div class="flex gap-3">
-        <button
+        <a
           id="explore-work"
+          href="#work"
           aria-label="Explore my work"
           title="Explore my work"
-          class="rounded-lg bg-primary px-6 py-4 text-on-primary">Explore my work</button
+          class="rounded-lg bg-primary px-6 py-3 text-on-primary hover:cursor-pointer lg:px-8 lg:py-4"
+          >Explore my work</a
         >
-        <button
+        <a
           id="view-resume"
+          href="#resume"
           aria-label="View resume"
           title="View resume"
-          class="rounded-lg border border-outline px-6 py-3 text-ink">View resume</button
+          class="rounded-lg border border-outline px-6 py-3 text-ink hover:cursor-pointer lg:px-8 lg:py-4"
+          >View resume</a
         >
       </div>
     </section>
