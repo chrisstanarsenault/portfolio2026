@@ -86,11 +86,20 @@ import ThemeToggle from '../global/ThemeToggle.astro';
   };
 
   menuButton?.addEventListener('click', toggleMenu);
+
   mobileMenu?.addEventListener('click', (event) => {
     if (event.target instanceof HTMLElement && event.target.closest('a')) {
+      mobileMenu.style.transition = 'none';
+
       setMenuOpen(false);
+
+      // Ensure the collapsed layout is calculated before navigation.
+      void mobileMenu.offsetHeight;
+
+      mobileMenu.style.transition = '';
     }
   });
+
   document.addEventListener('keydown', (event) => {
     const isOpen = menuButton?.getAttribute('aria-expanded') === 'true';
 

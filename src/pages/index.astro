@@ -30,23 +30,26 @@ import ProjectCard from '../components/projects/ProjectCard.astro';
           href="#work"
           aria-label="Explore my work"
           title="Explore my work"
-          class="rounded-lg bg-primary px-6 py-3 text-on-primary hover:cursor-pointer lg:px-8 lg:py-4"
-          >Explore my work</a
+          class="rounded-lg bg-primary px-6 py-3 text-center text-on-primary hover:cursor-pointer lg:px-8 lg:py-4"
         >
+          Explore my work
+        </a>
+
         <a
           id="view-resume"
           href="#resume"
           aria-label="View resume"
           title="View resume"
-          class="rounded-lg border border-outline px-6 py-3 text-ink hover:cursor-pointer lg:px-8 lg:py-4"
-          >View resume</a
+          class="rounded-lg border border-outline px-6 py-3 text-center text-ink hover:cursor-pointer lg:px-8 lg:py-4"
         >
+          View resume
+        </a>
       </div>
     </section>
 
     <Divider />
 
-    <section class="flex flex-col gap-6">
+    <section id="work" class="flex flex-col gap-6">
       <p class="text-label font-bold text-primary uppercase">01 / Selected work</p>
 
       {projects.map((project) => <ProjectCard {...project} />)}
@@ -131,6 +134,44 @@ import ProjectCard from '../components/projects/ProjectCard.astro';
           class="rounded-lg border border-outline px-4 py-3 text-center text-ink hover:cursor-pointer"
           >Download resume</a
         >
+      </div>
+    </section>
+
+    <Divider />
+
+    <section
+      id="contact"
+      class="flex flex-col gap-4 rounded-lg bg-forest p-6 lg:p-12 dark:bg-[#0E1B16]"
+    >
+      <p class="text-label text-accent uppercase">Let's build something useful.</p>
+      <h2 class="text-display text-white">Have something in mind?</h2>
+      <p class="text-contact-copy">
+        I’d love to hear about your team, your project, or an interesting problem.
+      </p>
+
+      <div class="flex items-center gap-4">
+        <a
+          href="mailto:chris@arsenault.dev"
+          class="rounded-lg bg-accent px-4 py-4 text-center text-on-accent hover:cursor-pointer lg:px-10"
+        >
+          Email me
+        </a>
+        <a
+          href="https://www.github.com/chrisstanarsenault"
+          target="_blank"
+          class="text-white hover:underline"
+        >
+          GitHub
+        </a>
+
+        <p class="text-white">·</p>
+        <a
+          href="https://www.linkedin.com/in/chrisstanarsenault/"
+          target="_blank"
+          class="text-white hover:underline"
+        >
+          LinkedIn
+        </a>
       </div>
     </section>
   </main>
