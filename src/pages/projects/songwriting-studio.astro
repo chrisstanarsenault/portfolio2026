@@ -1,0 +1,42 @@
+---
+import { ArrowLeft } from '@lucide/astro';
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Songwriting Studio" description="Songwriting Studio">
+  <a href="/#work" class="flex items-center gap-2 text-sm text-primary hover:underline">
+    <ArrowLeft class="size-4" />
+    <p>Back to selected work</p>
+  </a>
+
+  <main class="flex flex-col gap-section">
+    <section class="flex flex-col gap-6">
+      <p class="text-label font-bold text-primary uppercase">
+        Personal Project / Songwriting Studio
+      </p>
+      <h2 class="text-display">A home for songs in the making.</h2>
+      <p class="max-w-3xl text-lead text-muted">
+        I designed and built a local-first workspace for lyrics, chords, recordings and notes. With
+        React and TypeScript, I created two ways to work on the same song, from a quick take on a
+        phone to a full arrangement on desktop.
+      </p>
+
+      <div class="flex w-full flex-col gap-6 lg:grid lg:grid-cols-3">
+        <div class="gap-4 lg:col-span-1 lg:max-w-xs">
+          <h4 class="text-primary uppercase">Role</h4>
+          <p class="text-muted">Design & frontend development</p>
+        </div>
+
+        <div class="gap-4 lg:col-span-1 lg:max-w-xs">
+          <h4 class="text-primary uppercase">Scope</h4>
+          <p class="text-muted">Product design, architecture & implementation</p>
+        </div>
+
+        <div class="gap-4 lg:col-span-1 lg:max-w-xs">
+          <h4 class="text-primary uppercase">Stack</h4>
+          <p class="text-muted">React · TypeScript · IndexedDB</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
