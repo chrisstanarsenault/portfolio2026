@@ -1,0 +1,27 @@
+import type { Project } from '../types/project';
+
+import songWritingStudioDesktop from '../assets/projects/songwriting-studio/desktop-lib.png';
+import songWritingStudioMobile from '../assets/projects/songwriting-studio/mobile-song-lyrics.png';
+
+export const projects: Project[] = [
+  {
+    tagline: 'From idea to everyday tool.',
+    projectTitle: 'Songwriting Studio',
+    description:
+      'A local-first songwriting workspace that brings lyrics, chord progressions, recordings and notes together in one place. Built to keep creative ideas organized and accessible, with browser-based storage, audio playback and backup functionality.',
+    tools: ['React', 'TypeScript', 'Vite', 'Vitest', 'IndexedDB', 'Dexie.js', 'WaveSurfer.js'],
+    caseStudyLink: '/projects/songwriting-studio',
+    liveAppLink: 'https://studio.chrisarsenault.tech',
+    githubLink: 'https://github.com/chrisarsenault/songwriting-studio',
+    images: {
+      desktop: {
+        src: songWritingStudioDesktop,
+        alt: 'Songwriting Studio desktop song library',
+      },
+      mobile: {
+        src: songWritingStudioMobile,
+        alt: 'Songwriting Studio mobile lyrics editor',
+      },
+    },
+  },
+]

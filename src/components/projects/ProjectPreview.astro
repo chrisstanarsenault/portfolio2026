@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+
+import type { ProjectImages } from '../../types/project';
+
+interface Props {
+  images: ProjectImages;
+}
+
+const { images } = Astro.props;
+---
+
+<div
+  class="relative aspect-9/8 rounded-2xl bg-sage md:grid md:aspect-auto md:grid-cols-[936fr_164fr] md:items-center md:gap-[2.48%] md:p-[3%]"
+>
+  <Image
+    src={images.desktop.src}
+    alt={images.desktop.alt}
+    class="absolute top-[7%] left-[5%] w-[81%] rounded-md object-cover object-top shadow-lg md:static md:aspect-12/5 md:w-full"
+  />
+
+  <Image
+    src={images.mobile.src}
+    alt={images.mobile.alt}
+    class="absolute right-[5%] bottom-[6%] w-[28%] rounded-xl border-3 border-[#202c29] shadow-lg md:static md:w-full md:rounded-2xl md:border-5 dark:ring-1 dark:ring-white/25"
+  />
+</div>
