@@ -5,6 +5,7 @@ import songWritingStudioMobile from '../assets/projects/songwriting-studio/mobil
 
 export const projects: Project[] = [
   {
+    slug: 'songwriting-studio',
     tagline: 'From idea to everyday tool.',
     projectTitle: 'Songwriting Studio',
     description:

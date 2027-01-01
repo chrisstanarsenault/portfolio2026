@@ -1,6 +1,21 @@
 ---
 import { ArrowLeft } from '@lucide/astro';
+
+import { projects } from '../../data/projects';
+
 import Layout from '../../layouts/Layout.astro';
+import ProjectPreview from '../../components/projects/ProjectPreview.astro';
+import Divider from '../../components/global/Divider.astro';
+
+import desktopRecordings from '../../assets/projects/songwriting-studio/desktop-song-recordings.png';
+import mobileRecordings from '../../assets/projects/songwriting-studio/mobile-song-recordings.png';
+import mobileNotes from '../../assets/projects/songwriting-studio/mobile-song-notes.png';
+
+const project = projects.find((project) => project.slug === 'songwriting-studio');
+
+if (!project) {
+  throw new Error('Project not found');
+}
 ---
 
 <Layout title="Songwriting Studio" description="Songwriting Studio">
@@ -21,22 +36,44 @@ import Layout from '../../layouts/Layout.astro';
         phone to a full arrangement on desktop.
       </p>
 
-      <div class="flex w-full flex-col gap-6 lg:grid lg:grid-cols-3">
-        <div class="gap-4 lg:col-span-1 lg:max-w-xs">
-          <h4 class="text-primary uppercase">Role</h4>
+      <div class="flex flex-col gap-6 lg:grid lg:grid-cols-3">
+        <div class="gap-2 lg:max-w-xs">
+          <h4 class="text-label text-primary uppercase">Role</h4>
           <p class="text-muted">Design & frontend development</p>
         </div>
 
-        <div class="gap-4 lg:col-span-1 lg:max-w-xs">
-          <h4 class="text-primary uppercase">Scope</h4>
+        <div class="gap-2 lg:col-span-1 lg:max-w-xs">
+          <h4 class="text-label text-primary uppercase">Scope</h4>
           <p class="text-muted">Product design, architecture & implementation</p>
         </div>
 
-        <div class="gap-4 lg:col-span-1 lg:max-w-xs">
-          <h4 class="text-primary uppercase">Stack</h4>
+        <div class="gap-2 lg:max-w-xs">
+          <h4 class="text-label text-primary uppercase">Stack</h4>
           <p class="text-muted">React · TypeScript · IndexedDB</p>
         </div>
       </div>
     </section>
+
+    <ProjectPreview images={project.images} />
+
+    <section class="flex flex-col gap-8 lg:grid lg:grid-cols-2">
+      <div class="flex flex-col gap-2">
+        <h3 class="text-section">The problem</h3>
+        <p class="text-body-lg text-muted">
+          A voice memo captures a melody. A separate document holds the lyrics. When a verse moves
+          or a chorus changes, it gets harder to remember which take belongs where.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <h3 class="text-section">The approach</h3>
+        <p class="text-body-lg text-muted">
+          I made each song section the link between lyrics, chords, notes and recordings. A writer
+          can move a verse and keep its takes together, all without creating an account.
+        </p>
+      </div>
+    </section>
+
+    <Divider />
   </main>
 </Layout>

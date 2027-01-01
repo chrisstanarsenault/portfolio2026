@@ -39,6 +39,10 @@
   --text-body: 1.0625rem;
   --text-body--line-height: var(--leading-body);
 
+  /* Large body */
+  --text-body-lg: clamp(1.0625rem, 1.01607rem + 0.19048vw, 1.1875rem);
+  --text-body-lg--line-height: var(--leading-body);
+
   /* Lead paragraphs */
   --text-lead: clamp(1.0625rem, 0.94643rem + 0.47619vw, 1.375rem);
   --text-lead--line-height: var(--leading-body);
