@@ -75,5 +75,78 @@ if (!project) {
     </section>
 
     <Divider />
+
+    <section class="flex flex-col gap-6">
+      <p class="text-label font-bold text-primary uppercase">The thinking behind the interface</p>
+      <h2 class="text-section">Small decisions. Strong foundations.</h2>
+      <ol>
+        <li class="grid gap-2 border-t border-line py-7 lg:grid-cols-[5rem_1fr] lg:gap-10">
+          <span class="text-base text-primary lg:text-xl">01</span>
+
+          <div class="flex flex-col gap-2.5">
+            <h3 class="text- subheading">Keep the workspace local</h3>
+
+            <p class="max-w-230 text-muted lg:text-lg">
+              I used Dexie.js and IndexedDB to store songs and audio in the browser. Writers can
+              start without an account, but their work stays on that device. Export and import let
+              them back it up or move it.
+            </p>
+          </div>
+        </li>
+
+        <li class="grid gap-2 border-t border-line py-7 lg:grid-cols-[5rem_1fr] lg:gap-10">
+          <span class="text-base text-primary lg:text-xl">02</span>
+
+          <div class="flex flex-col gap-2.5">
+            <h3 class="text- subheading">Give every section a stable identity</h3>
+
+            <p class="max-w-230 text-muted lg:text-lg">
+              I linked notes and recordings to a section ID instead of its position. Move a verse
+              and the attachments follow. Deleting a section removes its related data in one
+              transaction.
+            </p>
+          </div>
+        </li>
+
+        <li class="grid gap-2 border-t border-line py-7 lg:grid-cols-[5rem_1fr] lg:gap-10">
+          <span class="text-base text-primary lg:text-xl">03</span>
+
+          <div class="flex flex-col gap-2.5">
+            <h3 class="text- subheading">Adapt the workflow, not just the width</h3>
+
+            <p class="max-w-230 text-muted lg:text-lg">
+              On desktop, lyrics and recordings sit side by side. On a phone, I split the workspace
+              into tabs and kept the same section selected across Recordings and Notes.
+            </p>
+          </div>
+        </li>
+
+        <li class="grid gap-2 border-t border-line py-7 lg:grid-cols-[5rem_1fr] lg:gap-10">
+          <span class="text-base text-primary lg:text-xl">04</span>
+
+          <div class="flex flex-col gap-2.5">
+            <h3 class="text- subheading">Make audio part of writing</h3>
+
+            <p class="max-w-230 text-muted lg:text-lg">
+              I paired browser recording with WaveSurfer.js so writers can see the waveform, jump to
+              a phrase and compare takes without leaving the song.
+            </p>
+          </div>
+        </li>
+
+        <li class="grid gap-2 border-t border-line py-7 lg:grid-cols-[5rem_1fr] lg:gap-10">
+          <span class="text-base text-primary lg:text-xl">05</span>
+
+          <div class="flex flex-col gap-2.5">
+            <h3 class="text- subheading">Protect the writer’s work</h3>
+
+            <p class="max-w-230 text-muted lg:text-lg">
+              I used Vitest to check data relationships and failure cases. In the interface,
+              confirmations give writers a chance to keep unsaved edits or cancel a deletion.
+            </p>
+          </div>
+        </li>
+      </ol>
+    </section>
   </main>
 </Layout>
