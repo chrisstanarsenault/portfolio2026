@@ -8,19 +8,20 @@ import ProjectCard from '../components/projects/ProjectCard.astro';
 
 <Layout
   title="Chris Arsenault - Frontend Developer"
-  description="Explore Chris Arsenault's frontend development projects, experience and approach to building accessible, thoughtful interfaces."
+  description="Explore Chris Arsenault's software development projects, experience and approach to building accessible, thoughtful interfaces."
 >
   <main class="flex flex-col gap-section">
     <section class="flex flex-col gap-6">
       <h1 class="text-label font-bold text-primary uppercase">
-        Chris Arsenault / Frontend Developer
+        Chris Arsenault / Senior Frontend Developer
       </h1>
 
       <h2 class="text-display">Thoughtful interfaces. Built to be used.</h2>
 
       <p class="max-w-3xl text-lead text-muted">
-        I’m Chris, a frontend developer who cares about clear interfaces, reliable behavior, and the
-        details that make a product feel good to use.
+        I’m Chris, a software developer with over seven years of experience specializing in frontend
+        development. I build thoughtful, accessible interfaces with a focus on performance,
+        reliability and the people using them.
       </p>
 
       <div class="flex gap-3">
@@ -53,6 +54,65 @@ import ProjectCard from '../components/projects/ProjectCard.astro';
 
     <Divider />
 
-    <section class="flex flex-col gap-6"></section>
+    <section id="about" class="grid gap-8 lg:grid-cols-[24rem_1fr] lg:gap-16">
+      <div class="flex flex-col gap-4">
+        <p class="text-label text-primary uppercase">02 / A little about me</p>
+        <h2 class="text-section">Practical thinking.<br /> Careful execution.</h2>
+      </div>
+
+      <div class="flex flex-col gap-6">
+        <p class="text-subheading">
+          I’m a frontend developer with over seven years of professional experience and a lifelong
+          curiosity about technology.
+        </p>
+
+        <div class="flex flex-col gap-4">
+          <p class="text-muted">
+            I’ve been fascinated by technology since I was a kid, so becoming a developer felt like
+            a natural progression. I love the combination of creative and technical problem solving
+            that comes with bringing an idea to life through code.
+          </p>
+          <p class="text-muted">
+            My experience spans workflow automation, consumer applications and interactive games.
+            Along the way, I’ve taken ownership of frontend architecture, mentored developers and
+            worked through the challenges of building and maintaining production applications.
+          </p>
+          <p class="text-muted">
+            I care about thoughtful interfaces, accessible experiences and maintainable code.
+            Outside of work, I’m usually making music, playing video games or tinkering with a
+            personal project.
+          </p>
+        </div>
+
+        <ol class="flex flex-col">
+          <li class="grid grid-cols-[32px_1fr] border-t border-line py-3 text-primary">
+            <span>01</span>
+            <span>React, Vue, Next.js && Typescript</span>
+          </li>
+
+          <li class="grid grid-cols-[32px_1fr] border-t border-line py-3 text-primary">
+            <span>02</span>
+            <span>Frontend architecture & reusable components</span>
+          </li>
+
+          <li class="grid grid-cols-[32px_1fr] border-t border-line py-3 text-primary">
+            <span>03</span>
+            <span>GraphQL, REST APIs & real-time data</span>
+          </li>
+
+          <li class="grid grid-cols-[32px_1fr] border-t border-line py-3 text-primary">
+            <span>04</span>
+            <span>Accessibility, performance & automated testing</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <Divider />
+
+    <section id="resume" class="flex flex-col gap-6">
+      <p class="text-label text-primary uppercase">03 / Experience & Resume</p>
+      <h2 class="text-section">The background behind the work.</h2>
+    </section>
   </main>
 </Layout>
