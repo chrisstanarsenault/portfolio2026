@@ -88,7 +88,7 @@ const decisions = [
       </dl>
     </section>
 
-    <ProjectPreview images={project.images} />
+    <ProjectPreview images={project.images} priority />
 
     <section class="flex flex-col gap-8 lg:grid lg:grid-cols-2">
       <div class="flex flex-col gap-2">
@@ -122,6 +122,8 @@ const decisions = [
         <Image
           src={desktopRecordings}
           alt="Desktop song recordings"
+          widths={[400, 640, 960, 1280, 1600, 1915]}
+          sizes="(min-width: 1280px) 1136px, 90vw"
           class="aspect-318/189 rounded-xl object-cover object-top lg:aspect-1136/546"
         />
       </div>
@@ -145,6 +147,8 @@ const decisions = [
             src={mobileLyrics}
             alt="Mobile song lyrics"
             format="png"
+            widths={[256, 384, 442]}
+            sizes="256px"
             class="h-auto w-full max-w-64 rounded-2xl ring-5 ring-[#202c29] dark:outline dark:outline-offset-5 dark:outline-white/25"
           />
 
@@ -158,6 +162,8 @@ const decisions = [
             src={mobileRecordings}
             alt="Mobile song recordings"
             format="png"
+            widths={[256, 384, 442]}
+            sizes="256px"
             class="h-auto w-full max-w-64 rounded-2xl ring-5 ring-[#202c29] dark:outline dark:outline-offset-5 dark:outline-white/25"
           />
 
@@ -171,6 +177,8 @@ const decisions = [
             src={mobileNotes}
             alt="Mobile song notes"
             format="png"
+            widths={[256, 384, 442]}
+            sizes="256px"
             class="h-auto w-full max-w-64 rounded-2xl ring-5 ring-[#202c29] dark:outline dark:outline-offset-5 dark:outline-white/25"
           />
 

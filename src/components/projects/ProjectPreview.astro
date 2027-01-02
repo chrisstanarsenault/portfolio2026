@@ -5,9 +5,10 @@ import type { ProjectImages } from '../../types/project';
 
 interface Props {
   images: ProjectImages;
+  priority?: boolean;
 }
 
-const { images } = Astro.props;
+const { images, priority = false } = Astro.props;
 ---
 
 <div
@@ -16,12 +17,17 @@ const { images } = Astro.props;
   <Image
     src={images.desktop.src}
     alt={images.desktop.alt}
+    widths={[400, 640, 960, 1280, 1600, 1917]}
+    sizes="(min-width: 1200px) 936px, 80vw"
+    priority={priority}
     class="absolute top-[7%] left-[5%] w-[81%] rounded-md object-cover object-top shadow-lg md:static md:aspect-12/5 md:w-full"
   />
 
   <Image
     src={images.mobile.src}
     alt={images.mobile.alt}
+    widths={[128, 164, 256, 328, 442]}
+    sizes="(min-width: 1200px) 164px, (min-width: 768px) 14vw, 28vw"
     class="absolute right-[5%] bottom-[6%] w-[28%] rounded-xl border-3 border-[#202c29] shadow-lg md:static md:w-full md:rounded-2xl md:border-5 dark:ring-1 dark:ring-white/25"
   />
 </div>
