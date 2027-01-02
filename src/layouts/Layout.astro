@@ -1,14 +1,19 @@
 ---
 import { Font } from 'astro:assets';
+
 import Header from '../components/header/Header.astro';
+import Footer from '../components/global/Footer.astro';
+import Contact from '../components/global/Contact.astro';
+
 import '../styles/global.css';
 
 interface Props {
   title: string;
   description: string;
+  hideContact?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, hideContact = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -48,6 +53,8 @@ const { title, description } = Astro.props;
     <div class="page-container flex flex-col gap-section pt-6 pb-8 lg:pt-9 lg:pb-12">
       <Header />
       <slot />
+      {!hideContact && <Contact />}
+      <Footer />
     </div>
   </body>
 </html>
