@@ -13,6 +13,7 @@ export interface ProjectImages {
 
 export interface Project {
   slug: string;
+  metaDescription: string;
   tagline: string;
   projectTitle: string;
   description: string;

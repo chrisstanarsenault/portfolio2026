@@ -49,7 +49,10 @@ const decisions = [
 ];
 ---
 
-<Layout title="Songwriting Studio" description="Songwriting Studio">
+<Layout
+  title={`${project.projectTitle} - Frontend Development Case Study | Chris Arsenault`}
+  description={project.metaDescription}
+>
   <main class="flex flex-col gap-section">
     <a href="/#work" class="flex items-center gap-2 text-sm text-primary hover:underline">
       <ArrowLeft class="size-4" />
@@ -127,9 +130,14 @@ const decisions = [
         Mobile workspace / Swipe to explore
       </p>
 
+      {/* eslint-disable astro/jsx-a11y/no-noninteractive-tabindex -- Allow keyboard scrolling. */}
       <div
         class="grid min-w-0 snap-x snap-mandatory auto-cols-[min(80%,19rem)] grid-flow-col gap-4 overflow-x-auto md:auto-cols-auto md:grid-flow-row md:grid-cols-3 md:gap-6 md:overflow-visible"
+        role="region"
+        aria-label="Mobile application screenshots"
+        tabindex="0"
       >
+        {/* eslint-enable astro/jsx-a11y/no-noninteractive-tabindex */}
         <div
           class="flex snap-start flex-col items-center justify-center gap-4 rounded-2xl bg-sage p-6"
         >

@@ -6,6 +6,8 @@ import songWritingStudioMobile from '../assets/projects/songwriting-studio/mobil
 export const projects: Project[] = [
   {
     slug: 'songwriting-studio',
+    metaDescription:
+      'Explore how I designed and built Songwriting Studio, a local-first songwriting application using React, TypeScript and IndexedDB.',
     tagline: 'From idea to everyday tool.',
     projectTitle: 'Songwriting Studio',
     description:
@@ -25,4 +27,4 @@ export const projects: Project[] = [
       },
     },
   },
-]
+];
