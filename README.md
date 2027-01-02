@@ -2,7 +2,7 @@
 
 [View portfolio](https://chrisarsenault.tech/) · [Read the Songwriting Studio case study](https://chrisarsenault.tech/projects/songwriting-studio/)
 
-I designed this portfolio in Figma and built it with Astro, TypeScript and Tailwind CSS. The [Songwriting Studio case study](src/pages/projects/songwriting-studio.astro) explores how I designed a songwriting workspace for two different moments — capturing an idea on a phone and arranging a song on desktop.
+I designed this portfolio in Figma and built it with Astro, TypeScript and Tailwind CSS. The [Songwriting Studio case study](src/pages/projects/songwriting-studio.astro) explores how I designed a songwriting workspace for two different moments - capturing an idea on a phone and arranging a song on desktop.
 
 [![Light desktop homepage alongside the Songwriting Studio case study in dark mode on mobile](docs/images/portfolio-preview.png)](https://chrisarsenault.tech/)
 
