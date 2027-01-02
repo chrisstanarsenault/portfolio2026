@@ -15,10 +15,10 @@ const { email, github, linkedin } = externalUrls;
     I’d love to hear about your team, your project, or an interesting problem.
   </p>
 
-  <div class="flex items-center gap-4">
+  <div class="flex flex-col gap-4 md:flex-row">
     <a
       href={email}
-      class="flex items-center gap-2 rounded-lg bg-accent px-4 py-4 text-center text-on-accent hover:cursor-pointer lg:px-10"
+      class="flex items-center justify-center gap-2 rounded-lg bg-accent px-4 py-4 text-center text-on-accent hover:cursor-pointer lg:px-10"
       rel="noopener noreferrer"
       aria-label="Email me"
       title="Email me"
@@ -27,31 +27,34 @@ const { email, github, linkedin } = externalUrls;
       <Mail class="size-4" />
       <span class="sr-only">(opens in a new tab)</span>
     </a>
-    <a
-      href={github}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="View GitHub profile"
-      title="View GitHub profile"
-      class="flex items-center gap-2 text-white hover:underline"
-    >
-      GitHub
-      <ExternalLink class="size-4" />
-      <span class="sr-only">(opens in a new tab)</span>
-    </a>
 
-    <p class="text-white">·</p>
-    <a
-      href={linkedin}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="View LinkedIn profile"
-      title="View LinkedIn profile"
-      class="flex items-center gap-2 text-white hover:underline"
-    >
-      LinkedIn
-      <ExternalLink class="size-4" />
-      <span class="sr-only">(opens in a new tab)</span>
-    </a>
+    <div class="flex items-center justify-around gap-4">
+      <a
+        href={github}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="View GitHub profile"
+        title="View GitHub profile"
+        class="flex items-center gap-2 text-white hover:underline"
+      >
+        GitHub
+        <ExternalLink class="size-4" />
+        <span class="sr-only">(opens in a new tab)</span>
+      </a>
+
+      <p class="text-white">·</p>
+      <a
+        href={linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="View LinkedIn profile"
+        title="View LinkedIn profile"
+        class="flex items-center gap-2 text-white hover:underline"
+      >
+        LinkedIn
+        <ExternalLink class="size-4" />
+        <span class="sr-only">(opens in a new tab)</span>
+      </a>
+    </div>
   </div>
 </section>
