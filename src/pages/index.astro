@@ -2,12 +2,11 @@
 import { ExternalLink, FileDown } from '@lucide/astro';
 
 import { projects } from '../data/projects';
+import { externalUrls } from '../data/externalUrls';
 
 import Layout from '../layouts/Layout.astro';
 import Divider from '../components/global/Divider.astro';
 import ProjectCard from '../components/projects/ProjectCard.astro';
-
-import { externalUrls } from '../data/externalUrls';
 
 const { resume } = externalUrls;
 ---
@@ -15,6 +14,8 @@ const { resume } = externalUrls;
 <Layout
   title="Chris Arsenault - Senior Frontend Developer"
   description="Senior frontend developer with 7+ years of experience building responsive, accessible web applications with React, Vue, Next.js and TypeScript."
+  image="/images/og/homepage.png"
+  imageAlt="Chris Arsenault - Senior Frontend Developer"
 >
   <main class="flex flex-col gap-section">
     <section class="flex flex-col gap-6">
