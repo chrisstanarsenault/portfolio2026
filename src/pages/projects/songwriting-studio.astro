@@ -7,6 +7,7 @@ import { projects } from '../../data/projects';
 import Layout from '../../layouts/Layout.astro';
 import ProjectPreview from '../../components/projects/ProjectPreview.astro';
 import Divider from '../../components/global/Divider.astro';
+import ToolPill from '../../components/projects/ToolPill.astro';
 
 import desktopRecordings from '../../assets/projects/songwriting-studio/desktop-song-recordings.png';
 import mobileLyrics from '../../assets/projects/songwriting-studio/mobile-song-lyrics.png';
@@ -191,6 +192,13 @@ const decisions = [
           ))
         }
       </ol>
+
+      <div class="flex flex-col gap-2">
+        <p class="text-label font-bold text-primary uppercase">Built with</p>
+        <ul class="flex flex-wrap gap-2">
+          {project?.tools.map((tool) => <ToolPill key={tool} toolName={tool} />)}
+        </ul>
+      </div>
     </section>
   </main>
 </Layout>
