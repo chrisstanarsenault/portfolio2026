@@ -45,10 +45,12 @@ const {
       caseStudyLink && (
         <a
           href={caseStudyLink}
-          aria-label="Case Study"
-          class="rounded-lg bg-primary px-4 py-3 text-center text-on-primary hover:cursor-pointer lg:px-6"
+          aria-label="Explore case study"
+          class="flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-center text-on-primary hover:cursor-pointer lg:px-6"
         >
           Explore case study
+          <ExternalLink class="size-4" />
+          <span class="sr-only">(opens in a new tab)</span>
         </a>
       )
     }
