@@ -45,12 +45,9 @@ const {
       caseStudyLink && (
         <a
           href={caseStudyLink}
-          aria-label="Explore case study"
           class="flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-center text-on-primary hover:cursor-pointer lg:px-6"
         >
           Explore case study
-          <ExternalLink class="size-4" />
-          <span class="sr-only">(opens in a new tab)</span>
         </a>
       )
     }
@@ -58,8 +55,8 @@ const {
       liveAppLink && (
         <a
           href={liveAppLink}
-          aria-label="Live App"
           target="_blank"
+          rel="noopener noreferrer"
           class="flex items-center justify-center gap-2 rounded-lg border border-outline px-4 py-3 text-center text-ink hover:cursor-pointer lg:px-6"
         >
           Live app
@@ -74,11 +71,12 @@ const {
     githubLink && (
       <a
         href={githubLink}
-        aria-label="View source on GitHub"
         target="_blank"
-        class="text-sm text-primary hover:underline"
+        class="flex items-center gap-2 text-sm text-primary hover:underline"
       >
         View source on GitHub
+        <ExternalLink class="size-4" />
+        <span class="sr-only">(opens in a new tab)</span>
       </a>
     )
   }

@@ -70,29 +70,29 @@ const decisions = [
         phone to a full arrangement on desktop.
       </p>
 
-      <div class="flex flex-col gap-6 lg:grid lg:grid-cols-3">
-        <div class="gap-2 lg:max-w-xs">
-          <dl class="text-label text-primary uppercase">Role</dl>
-          <p class="text-muted">Design & frontend development</p>
+      <dl class="flex flex-col gap-6 lg:grid lg:grid-cols-3">
+        <div class="flex flex-col gap-2 lg:max-w-xs">
+          <dt class="text-label text-primary uppercase">Role</dt>
+          <dd class="text-muted">Design & frontend development</dd>
         </div>
 
-        <div class="gap-2 lg:col-span-1 lg:max-w-xs">
-          <dl class="text-label text-primary uppercase">Scope</dl>
-          <p class="text-muted">Product design, architecture & implementation</p>
+        <div class="flex flex-col gap-2 lg:col-span-1 lg:max-w-xs">
+          <dt class="text-label text-primary uppercase">Scope</dt>
+          <dd class="text-muted">Product design, architecture & implementation</dd>
         </div>
 
-        <div class="gap-2 lg:max-w-xs">
-          <dl class="text-label text-primary uppercase">Stack</dl>
-          <p class="text-muted">React · TypeScript · IndexedDB</p>
+        <div class="flex flex-col gap-2 lg:max-w-xs">
+          <dt class="text-label text-primary uppercase">Stack</dt>
+          <dd class="text-muted">React · TypeScript · IndexedDB</dd>
         </div>
-      </div>
+      </dl>
     </section>
 
     <ProjectPreview images={project.images} />
 
     <section class="flex flex-col gap-8 lg:grid lg:grid-cols-2">
       <div class="flex flex-col gap-2">
-        <h3 class="text-section">The problem</h3>
+        <h2 class="text-section">The problem</h2>
         <p class="text-body-lg text-muted">
           A voice memo captures a melody. A separate document holds the lyrics. When a verse moves
           or a chorus changes, it gets harder to remember which take belongs where.
@@ -100,7 +100,7 @@ const decisions = [
       </div>
 
       <div class="flex flex-col gap-2">
-        <h3 class="text-section">The approach</h3>
+        <h2 class="text-section">The approach</h2>
         <p class="text-body-lg text-muted">
           I made each song section the link between lyrics, chords, notes and recordings. A writer
           can move a verse and keep its takes together, all without creating an account.
@@ -226,8 +226,6 @@ const decisions = [
         <a
           href={project?.liveAppLink}
           target="_blank"
-          aria-label="Open live app"
-          title="Open live app"
           rel="noopener noreferrer"
           class="rounded-lg bg-primary px-6 py-3 text-center text-on-primary hover:cursor-pointer lg:px-8 lg:py-4"
         >
@@ -237,8 +235,6 @@ const decisions = [
         <a
           href={project?.githubLink}
           target="_blank"
-          aria-label="View source"
-          title="Open GitHub repository"
           rel="noopener noreferrer"
           class="rounded-lg border border-outline px-6 py-3 text-center text-ink hover:cursor-pointer lg:px-8 lg:py-4"
         >
