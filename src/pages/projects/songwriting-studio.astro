@@ -1,5 +1,5 @@
 ---
-import { ArrowLeft } from '@lucide/astro';
+import { ArrowLeft, ExternalLink } from '@lucide/astro';
 import { Image } from 'astro:assets';
 
 import { projects } from '../../data/projects';
@@ -227,18 +227,22 @@ const decisions = [
           href={project?.liveAppLink}
           target="_blank"
           rel="noopener noreferrer"
-          class="rounded-lg bg-primary px-6 py-3 text-center text-on-primary hover:cursor-pointer lg:px-8 lg:py-4"
+          class="flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-center text-on-primary hover:cursor-pointer lg:px-8 lg:py-4"
         >
           Open live app
+          <ExternalLink class="size-4" />
+          <span class="sr-only">(opens in a new tab)</span>
         </a>
 
         <a
           href={project?.githubLink}
           target="_blank"
           rel="noopener noreferrer"
-          class="rounded-lg border border-outline px-6 py-3 text-center text-ink hover:cursor-pointer lg:px-8 lg:py-4"
+          class="flex items-center justify-center gap-2 rounded-lg border border-outline px-6 py-3 text-center text-ink hover:cursor-pointer lg:px-8 lg:py-4"
         >
           View source
+          <ExternalLink class="size-4" />
+          <span class="sr-only">(opens in a new tab)</span>
         </a>
       </div>
     </section>
