@@ -13,7 +13,7 @@ export const projects: Project[] = [
     tools: ['React', 'TypeScript', 'Vite', 'Vitest', 'IndexedDB', 'Dexie.js', 'WaveSurfer.js'],
     caseStudyLink: '/projects/songwriting-studio',
     liveAppLink: 'https://studio.chrisarsenault.tech',
-    githubLink: 'https://github.com/chrisarsenault/songwriting-studio',
+    githubLink: 'https://github.com/chrisstanarsenault/song-writing-studio',
     images: {
       desktop: {
         src: songWritingStudioDesktop,

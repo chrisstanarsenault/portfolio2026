@@ -196,8 +196,46 @@ const decisions = [
       <div class="flex flex-col gap-2">
         <p class="text-label font-bold text-primary uppercase">Built with</p>
         <ul class="flex flex-wrap gap-2">
-          {project?.tools.map((tool) => <ToolPill key={tool} toolName={tool} />)}
+          {project?.tools.map((tool) => <ToolPill toolName={tool} />)}
         </ul>
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-6 rounded-2xl bg-sage p-6 md:p-10">
+      <p class="text-label font-bold text-primary uppercase">The result</p>
+      <h2 class="text-section">A working tool, built around a real creative process.</h2>
+
+      <p class="text-body-lg">
+        A songwriter can write a verse, record a melody, attach a note and back up the whole song
+        from one workspace. The first release supports that workflow on desktop and mobile.
+        <br />
+        <br />
+        Next, I want to test backup recovery with real song libraries and learn where musicians lose momentum
+        as they move between writing and recording.
+      </p>
+
+      <div class="flex flex-col gap-4 md:flex-row">
+        <a
+          href={project?.liveAppLink}
+          target="_blank"
+          aria-label="Open live app"
+          title="Open live app"
+          rel="noopener noreferrer"
+          class="rounded-lg bg-primary px-6 py-3 text-center text-on-primary hover:cursor-pointer lg:px-8 lg:py-4"
+        >
+          Open live app
+        </a>
+
+        <a
+          href={project?.githubLink}
+          target="_blank"
+          aria-label="Open GitHub repository"
+          title="Open GitHub repository"
+          rel="noopener noreferrer"
+          class="rounded-lg border border-outline px-6 py-3 text-center text-ink hover:cursor-pointer lg:px-8 lg:py-4"
+        >
+          View source
+        </a>
       </div>
     </section>
   </main>
