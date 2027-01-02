@@ -1,3 +1,10 @@
+---
+import { Mail, ExternalLink } from '@lucide/astro';
+import { externalUrls } from '../../data/externalUrls';
+
+const { email, github, linkedin } = externalUrls;
+---
+
 <section
   id="contact"
   class="flex flex-col gap-4 rounded-lg bg-forest p-6 lg:p-12 dark:bg-[#0E1B16]"
@@ -10,35 +17,41 @@
 
   <div class="flex items-center gap-4">
     <a
-      href="mailto:chris@arsenault.dev"
-      class="rounded-lg bg-accent px-4 py-4 text-center text-on-accent hover:cursor-pointer lg:px-10"
+      href={email}
+      class="flex items-center gap-2 rounded-lg bg-accent px-4 py-4 text-center text-on-accent hover:cursor-pointer lg:px-10"
       rel="noopener noreferrer"
       aria-label="Email me"
       title="Email me"
     >
       Email me
+      <Mail class="size-4" />
+      <span class="sr-only">(opens in a new tab)</span>
     </a>
     <a
-      href="https://www.github.com/chrisstanarsenault"
+      href={github}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="View GitHub profile"
       title="View GitHub profile"
-      class="text-white hover:underline"
+      class="flex items-center gap-2 text-white hover:underline"
     >
       GitHub
+      <ExternalLink class="size-4" />
+      <span class="sr-only">(opens in a new tab)</span>
     </a>
 
     <p class="text-white">·</p>
     <a
-      href="https://www.linkedin.com/in/chrisstanarsenault/"
+      href={linkedin}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="View LinkedIn profile"
       title="View LinkedIn profile"
-      class="text-white hover:underline"
+      class="flex items-center gap-2 text-white hover:underline"
     >
       LinkedIn
+      <ExternalLink class="size-4" />
+      <span class="sr-only">(opens in a new tab)</span>
     </a>
   </div>
 </section>

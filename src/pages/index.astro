@@ -1,9 +1,15 @@
 ---
+import { ExternalLink, FileDown } from '@lucide/astro';
+
 import { projects } from '../data/projects';
 
 import Layout from '../layouts/Layout.astro';
 import Divider from '../components/global/Divider.astro';
 import ProjectCard from '../components/projects/ProjectCard.astro';
+
+import { externalUrls } from '../data/externalUrls';
+
+const { resume } = externalUrls;
 ---
 
 <Layout
@@ -37,14 +43,16 @@ import ProjectCard from '../components/projects/ProjectCard.astro';
 
         <a
           id="view-resume"
-          href="/Chris_Arsenault_Resume.pdf"
+          href={resume}
           target="_blank"
           aria-label="View resume"
           title="View resume"
           rel="noopener noreferrer"
-          class="rounded-lg border border-outline px-6 py-3 text-center text-ink hover:cursor-pointer lg:px-8 lg:py-4"
+          class="flex items-center gap-2 rounded-lg border border-outline px-6 py-3 text-center text-ink hover:cursor-pointer lg:px-8 lg:py-4"
         >
           View resume
+          <ExternalLink class="size-4" />
+          <span class="sr-only">(opens in a new tab)</span>
         </a>
       </div>
     </section>
@@ -92,7 +100,7 @@ import ProjectCard from '../components/projects/ProjectCard.astro';
         <ol class="flex flex-col">
           <li class="grid grid-cols-[32px_1fr] border-t border-line py-3 text-primary">
             <span>01</span>
-            <span>React, Vue, Next.js && Typescript</span>
+            <span>React, Vue, Next.js & Typescript</span>
           </li>
 
           <li class="grid grid-cols-[32px_1fr] border-t border-line py-3 text-primary">
@@ -124,19 +132,23 @@ import ProjectCard from '../components/projects/ProjectCard.astro';
 
       <div class="flex flex-col gap-4">
         <a
-          href="/Chris_Arsenault_Resume.pdf"
+          href={resume}
           target="_blank"
           rel="noopener noreferrer"
-          class="rounded-lg bg-primary px-6 py-4 text-center text-on-primary hover:cursor-pointer"
-          >View resume</a
-        >
+          class="flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-4 text-center text-on-primary hover:cursor-pointer"
+          >View resume
+          <ExternalLink class="size-4" />
+          <span class="sr-only">(opens in a new tab)</span>
+        </a>
 
         <a
-          href="/Chris_Arsenault_Resume.pdf"
+          href={resume}
           download
-          class="rounded-lg border border-outline px-4 py-3 text-center text-ink hover:cursor-pointer"
-          >Download resume</a
-        >
+          class="flex items-center justify-center gap-2 rounded-lg border border-outline px-4 py-3 text-center text-ink hover:cursor-pointer"
+          >Download resume
+          <FileDown class="size-4" />
+          <span class="sr-only">(opens in a new tab)</span>
+        </a>
       </div>
     </section>
 
