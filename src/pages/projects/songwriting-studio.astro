@@ -1,5 +1,6 @@
 ---
 import { ArrowLeft } from '@lucide/astro';
+import { Image } from 'astro:assets';
 
 import { projects } from '../../data/projects';
 
@@ -8,6 +9,7 @@ import ProjectPreview from '../../components/projects/ProjectPreview.astro';
 import Divider from '../../components/global/Divider.astro';
 
 import desktopRecordings from '../../assets/projects/songwriting-studio/desktop-song-recordings.png';
+import mobileLyrics from '../../assets/projects/songwriting-studio/mobile-song-lyrics.png';
 import mobileRecordings from '../../assets/projects/songwriting-studio/mobile-song-recordings.png';
 import mobileNotes from '../../assets/projects/songwriting-studio/mobile-song-notes.png';
 
@@ -16,6 +18,34 @@ const project = projects.find((project) => project.slug === 'songwriting-studio'
 if (!project) {
   throw new Error('Project not found');
 }
+
+const decisions = [
+  {
+    title: 'Keep the workspace local',
+    description:
+      'I used Dexie.js and IndexedDB to store songs and audio in the browser. Writers can start without an account, but their work stays on that device. Export and import let them back it up or move it.',
+  },
+  {
+    title: 'Give every section a stable identity',
+    description:
+      'I linked notes and recordings to a section ID instead of its position. Move a verse and the attachments follow. Deleting a section removes its related data in one transaction.',
+  },
+  {
+    title: 'Adapt the workflow, not just the width',
+    description:
+      'On desktop, lyrics and recordings sit side by side. On a phone, I split the workspace into tabs and kept the same section selected across Recordings and Notes.',
+  },
+  {
+    title: 'Make audio part of writing',
+    description:
+      'I paired browser recording with WaveSurfer.js so writers can see the waveform, jump to a phrase and compare takes without leaving the song.',
+  },
+  {
+    title: 'Protect the writer’s work',
+    description:
+      'I used Vitest to check data relationships and failure cases. In the interface, confirmations give writers a chance to keep unsaved edits or cancel a deletion.',
+  },
+];
 ---
 
 <Layout title="Songwriting Studio" description="Songwriting Studio">
@@ -77,75 +107,89 @@ if (!project) {
     <Divider />
 
     <section class="flex flex-col gap-6">
+      <p class="text-label font-bold text-primary uppercase">Designed around the workflow</p>
+      <h2 class="text-section">From the first lyric to the final take.</h2>
+      <p class="text-body-lg text-muted">
+        A song rarely comes together in a straight line. A writer can record a chorus, revise a
+        verse and return to a take with the lyrics and notes still in context.
+      </p>
+
+      <div class="rounded-2xl bg-sage p-4 lg:p-8">
+        <Image
+          src={desktopRecordings}
+          alt="Desktop song recordings"
+          class="aspect-318/189 rounded-xl object-cover object-top lg:aspect-1136/546"
+        />
+      </div>
+
+      <p class="text-center text-label font-bold text-primary uppercase md:hidden">
+        Mobile workspace / Swipe to explore
+      </p>
+
+      <div
+        class="grid min-w-0 snap-x snap-mandatory auto-cols-[min(80%,19rem)] grid-flow-col gap-4 overflow-x-auto md:auto-cols-auto md:grid-flow-row md:grid-cols-3 md:gap-6 md:overflow-visible"
+      >
+        <div
+          class="flex snap-start flex-col items-center justify-center gap-4 rounded-2xl bg-sage p-6"
+        >
+          <Image
+            src={mobileLyrics}
+            alt="Mobile song lyrics"
+            format="png"
+            class="h-auto w-full max-w-64 rounded-2xl ring-5 ring-[#202c29] dark:outline dark:outline-offset-5 dark:outline-white/25"
+          />
+
+          <p class="text-center text-label font-bold text-primary uppercase">01 / Lyrics</p>
+        </div>
+
+        <div
+          class="flex snap-start flex-col items-center justify-center gap-4 rounded-2xl bg-sage p-6"
+        >
+          <Image
+            src={mobileRecordings}
+            alt="Mobile song recordings"
+            format="png"
+            class="h-auto w-full max-w-64 rounded-2xl ring-5 ring-[#202c29] dark:outline dark:outline-offset-5 dark:outline-white/25"
+          />
+
+          <p class="text-center text-label font-bold text-primary uppercase">02 / Recordings</p>
+        </div>
+
+        <div
+          class="flex snap-start flex-col items-center justify-center gap-4 rounded-2xl bg-sage p-6"
+        >
+          <Image
+            src={mobileNotes}
+            alt="Mobile song notes"
+            format="png"
+            class="h-auto w-full max-w-64 rounded-2xl ring-5 ring-[#202c29] dark:outline dark:outline-offset-5 dark:outline-white/25"
+          />
+
+          <p class="text-center text-label font-bold text-primary uppercase">03 / Notes</p>
+        </div>
+      </div>
+    </section>
+
+    <Divider />
+
+    <section class="flex flex-col gap-6">
       <p class="text-label font-bold text-primary uppercase">The thinking behind the interface</p>
       <h2 class="text-section">Small decisions. Strong foundations.</h2>
       <ol>
-        <li class="grid gap-2 border-t border-line py-7 lg:grid-cols-[5rem_1fr] lg:gap-10">
-          <span class="text-base text-primary lg:text-xl">01</span>
+        {
+          decisions.map((decision, index) => (
+            <li class="grid gap-2 border-t border-line py-7 lg:grid-cols-[5rem_1fr] lg:gap-10">
+              <span class="text-base text-primary lg:text-xl" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
 
-          <div class="flex flex-col gap-2.5">
-            <h3 class="text- subheading">Keep the workspace local</h3>
-
-            <p class="max-w-230 text-muted lg:text-lg">
-              I used Dexie.js and IndexedDB to store songs and audio in the browser. Writers can
-              start without an account, but their work stays on that device. Export and import let
-              them back it up or move it.
-            </p>
-          </div>
-        </li>
-
-        <li class="grid gap-2 border-t border-line py-7 lg:grid-cols-[5rem_1fr] lg:gap-10">
-          <span class="text-base text-primary lg:text-xl">02</span>
-
-          <div class="flex flex-col gap-2.5">
-            <h3 class="text- subheading">Give every section a stable identity</h3>
-
-            <p class="max-w-230 text-muted lg:text-lg">
-              I linked notes and recordings to a section ID instead of its position. Move a verse
-              and the attachments follow. Deleting a section removes its related data in one
-              transaction.
-            </p>
-          </div>
-        </li>
-
-        <li class="grid gap-2 border-t border-line py-7 lg:grid-cols-[5rem_1fr] lg:gap-10">
-          <span class="text-base text-primary lg:text-xl">03</span>
-
-          <div class="flex flex-col gap-2.5">
-            <h3 class="text- subheading">Adapt the workflow, not just the width</h3>
-
-            <p class="max-w-230 text-muted lg:text-lg">
-              On desktop, lyrics and recordings sit side by side. On a phone, I split the workspace
-              into tabs and kept the same section selected across Recordings and Notes.
-            </p>
-          </div>
-        </li>
-
-        <li class="grid gap-2 border-t border-line py-7 lg:grid-cols-[5rem_1fr] lg:gap-10">
-          <span class="text-base text-primary lg:text-xl">04</span>
-
-          <div class="flex flex-col gap-2.5">
-            <h3 class="text- subheading">Make audio part of writing</h3>
-
-            <p class="max-w-230 text-muted lg:text-lg">
-              I paired browser recording with WaveSurfer.js so writers can see the waveform, jump to
-              a phrase and compare takes without leaving the song.
-            </p>
-          </div>
-        </li>
-
-        <li class="grid gap-2 border-t border-line py-7 lg:grid-cols-[5rem_1fr] lg:gap-10">
-          <span class="text-base text-primary lg:text-xl">05</span>
-
-          <div class="flex flex-col gap-2.5">
-            <h3 class="text- subheading">Protect the writer’s work</h3>
-
-            <p class="max-w-230 text-muted lg:text-lg">
-              I used Vitest to check data relationships and failure cases. In the interface,
-              confirmations give writers a chance to keep unsaved edits or cancel a deletion.
-            </p>
-          </div>
-        </li>
+              <div class="flex flex-col gap-2.5">
+                <h3 class="text-subheading">{decision.title}</h3>
+                <p class="max-w-230 text-muted lg:text-lg">{decision.description}</p>
+              </div>
+            </li>
+          ))
+        }
       </ol>
     </section>
   </main>
